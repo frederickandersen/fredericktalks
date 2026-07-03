@@ -33,8 +33,9 @@
     },
     "configCallout": {
       "show": true,
-      "text": "Speaking at <strong>Figma Config 2026</strong>",
-      "url": "https://config.figma.com/san-francisco/speakers/?speaker=frederick-andersen"
+      "text": "Recently spoke at <strong>Figma Config 2026</strong>",
+      "url": "https://youtu.be/h7i31pJenMg?is=3QZI2uY798l5o9ef",
+      "watchText": "Watch"
     }
   },
   "talks": [

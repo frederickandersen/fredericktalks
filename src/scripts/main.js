@@ -300,6 +300,10 @@ function populateHome() {
     if (callout && calloutText) {
       calloutText.innerHTML = siteContent.hero.configCallout.text
       if (calloutLink && siteContent.hero.configCallout.url) calloutLink.href = siteContent.hero.configCallout.url
+      if (siteContent.hero.configCallout.watchText) {
+        const watchEl = document.getElementById('config-callout-watch')
+        if (watchEl) watchEl.classList.remove('hidden')
+      }
       callout.classList.remove('hidden')
     }
   }
