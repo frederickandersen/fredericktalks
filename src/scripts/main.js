@@ -757,6 +757,19 @@ function populateImages() {
   const heroImage = document.getElementById('hero-image')
   if (heroImage && heroImg) heroImage.style.backgroundImage = `url('${heroImg}')`
 
+  // Hero video — image stays as poster + background while it loads
+  const heroVideo = document.getElementById('hero-video')
+  const heroVideoSrc = images[0]?.video
+  if (heroVideo) {
+    if (heroVideoSrc) {
+      if (heroImg) heroVideo.poster = heroImg
+      heroVideo.src = heroVideoSrc
+      heroVideo.play?.().catch(() => {})
+    } else {
+      heroVideo.remove()
+    }
+  }
+
   // Talks image — desktop (absolute) and mobile (relative)
   const talksDesktop = document.getElementById('talks-desktop-image')
   if (talksDesktop && talksImg) talksDesktop.style.backgroundImage = `url('${talksImg}')`

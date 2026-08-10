@@ -198,7 +198,8 @@
   "images": [
     {
       "url": "/images/frederick-config-4.jpg",
-      "alt": "Frederick Andersen speaking at Figma Config"
+      "alt": "Frederick Andersen speaking at Figma Config",
+      "video": "/videos/keynote-montage-12s.mp4"
     },
     {
       "url": "/images/frederick-library.jpg",
@@ -257,12 +258,36 @@
       "title": "A look inside",
       "subtitle": "Spreads and diagrams from the book.",
       "items": [
-        { "url": "/images/mockup-1.jpg", "alt": "A sneak peek of what to expect.", "caption": "" },
-        { "url": "/images/mockup-2.jpg", "alt": "A sneak peek of what to expect.", "caption": "" },
-        { "url": "/images/mockup-3.jpg", "alt": "A sneak peek of what to expect.", "caption": "" },
-        { "url": "/images/mockup-4.jpg", "alt": "A sneak peek of what to expect.", "caption": "" },
-        { "url": "/images/mockup-5.jpg", "alt": "A sneak peek of what to expect.", "caption": "" },
-        { "url": "/images/mockup-6.jpg", "alt": "A sneak peek of what to expect.", "caption": "" }
+        {
+          "url": "/images/mockup-1.jpg",
+          "alt": "A sneak peek of what to expect.",
+          "caption": ""
+        },
+        {
+          "url": "/images/mockup-2.jpg",
+          "alt": "A sneak peek of what to expect.",
+          "caption": ""
+        },
+        {
+          "url": "/images/mockup-3.jpg",
+          "alt": "A sneak peek of what to expect.",
+          "caption": ""
+        },
+        {
+          "url": "/images/mockup-4.jpg",
+          "alt": "A sneak peek of what to expect.",
+          "caption": ""
+        },
+        {
+          "url": "/images/mockup-5.jpg",
+          "alt": "A sneak peek of what to expect.",
+          "caption": ""
+        },
+        {
+          "url": "/images/mockup-6.jpg",
+          "alt": "A sneak peek of what to expect.",
+          "caption": ""
+        }
       ]
     },
     "tocTitle": "What's inside",

@@ -42,8 +42,10 @@
 
   <!-- 2. HERO IMAGE + TRUSTED BY (image overlaps the colored band above) -->
   <div id="hero-image-section" class="relative z-10 max-w-[1440px] mx-auto -mt-32 md:-mt-40 lg:-mt-[300px]">
-    <!-- Background image -->
-    <div id="hero-image" class="w-full h-64 md:h-80 lg:h-[600px] bg-cover bg-center bg-gray-200"></div>
+    <!-- Background video (poster/background image shown while it loads) -->
+    <div id="hero-image" class="relative w-full h-64 md:h-80 lg:h-[600px] bg-cover bg-center bg-gray-200 overflow-hidden">
+      <video id="hero-video" class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    </div>
     <!-- Trusted by card — overlays bottom-left on desktop, stacks below on mobile -->
     <div id="social-proof-section" class="lg:absolute lg:bottom-0 lg:left-0 lg:right-0">
       <div class="max-w-none lg:max-w-[1120px] w-full lg:mx-auto lg:px-10">
