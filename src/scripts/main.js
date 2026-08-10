@@ -6,6 +6,10 @@ inject()
 // Load content from JSON
 let siteContent = {}
 
+// Cal.com booking link used by every "Check availability" CTA
+const CAL_BOOKING_URL = 'https://cal.com/frederickandersen/keynotes?overlayCalendar=true'
+const EXTERNAL_ARROW_SVG = '<svg class="transition-transform duration-200 group-hover:translate-x-px" width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 1H9M9 1V7.5M9 1L1 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
 async function loadContent() {
   try {
     const response = await fetch('/data/content.json')
@@ -88,9 +92,9 @@ function injectNavigation() {
           ${(nav?.links || []).map(link =>
             `<a ${smoothScrollLink(link.url)} class="font-arial font-semibold text-[16px] text-black/55 hover:text-black transition-colors">${link.text}</a>`
           ).join('')}
-          <a href="#" onclick="event.preventDefault(); Alpine.store('contactModal').openModal()"
-             class="hidden md:inline font-arial font-semibold text-[16px] text-black underline decoration-solid decoration-[1px] underline-offset-[3px] decoration-skip-ink-none hover:opacity-70 transition-opacity">
-            ${nav?.ctaText || 'Check availability'}
+          <a href="${CAL_BOOKING_URL}" target="_blank" rel="noopener noreferrer"
+             class="group hidden md:inline-flex items-center gap-[5px] font-arial font-semibold text-[16px] text-black underline decoration-solid decoration-[1px] underline-offset-[3px] decoration-skip-ink-none hover:opacity-70 transition-opacity">
+            ${nav?.ctaText || 'Check availability'}${EXTERNAL_ARROW_SVG}
           </a>
         </nav>
       </div>
@@ -211,10 +215,10 @@ function injectStickyCta() {
          class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 py-3 shadow-lg">
       <div class="max-w-[1120px] w-full mx-auto px-6 md:px-10 flex items-center justify-between gap-4">
         <span id="sticky-cta-text" class="font-arial font-semibold text-[16px] md:text-[18px] leading-[1.3] text-black hidden md:block"></span>
-        <button @click="$store.contactModal.openModal()"
-                class="w-full md:w-auto bg-black hover:bg-neutral-800 text-white font-arial font-semibold text-[16px] md:text-[18px] leading-[1.4] px-6 py-2.5 rounded-md transition-colors">
-          Check availability
-        </button>
+        <a href="${CAL_BOOKING_URL}" target="_blank" rel="noopener noreferrer"
+           class="group w-full md:w-auto bg-black hover:bg-neutral-800 text-white font-arial font-semibold text-[16px] md:text-[18px] leading-[1.4] px-6 py-2.5 rounded-md transition-colors inline-flex items-center justify-center gap-[6px]">
+          Check availability${EXTERNAL_ARROW_SVG}
+        </a>
       </div>
     </div>
   `
@@ -743,7 +747,7 @@ function populateBookingCta() {
     html += `<p class="font-arial text-[18px] md:text-[20px] leading-[1.3] text-white/70 max-w-[560px] mx-auto">${siteContent.booking.ctaDescription}</p>`
   }
   html += `<div>
-    <a href="#" onclick="event.preventDefault(); Alpine.store('contactModal').openModal()" class="font-arial font-semibold text-[18px] md:text-[20px] leading-[1.3] text-white underline decoration-solid underline-offset-[3px] decoration-skip-ink-none hover:text-white/80 transition-colors">Check availability</a>
+    <a href="${CAL_BOOKING_URL}" target="_blank" rel="noopener noreferrer" class="group font-arial font-semibold text-[18px] md:text-[20px] leading-[1.3] text-white underline decoration-solid underline-offset-[3px] decoration-skip-ink-none hover:text-white/80 transition-colors inline-flex items-center gap-[6px]">Check availability${EXTERNAL_ARROW_SVG}</a>
   </div>`
   container.innerHTML = html
 }
@@ -853,7 +857,7 @@ Alpine.store('contactModal', {
       const iconEl = document.getElementById('modal-icon')
       if (iconEl) { iconEl.innerHTML = ''; iconEl.style.display = 'none' }
       const titleEl = document.getElementById('modal-title')
-      if (titleEl) titleEl.textContent = booking.genericTitle || 'Book Frederick'
+      if (titleEl) titleEl.textContent = booking.genericTitle || 'Got a good topic?'
       const descEl = document.getElementById('modal-description')
       if (descEl) descEl.textContent = booking.genericDescription || ''
       const subtitleEl = document.getElementById('modal-subtitle-main')
