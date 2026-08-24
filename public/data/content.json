@@ -1,7 +1,7 @@
 {
   "site": {
-    "title": "Frederick Andersen — Keynote Speaker on AI Design Systems & Design Engineering | Figma Config 2026",
-    "description": "Frederick Andersen is a design studio founder and keynote speaker on AI design systems, UX strategy, and design engineering. Speaking at Figma Config 2026. Available for conferences, workshops, and team sessions globally."
+    "title": "Frederick Andersen — keynote speaker on AI design systems and design engineering",
+    "description": "Frederick Andersen is a design studio founder who speaks on AI design systems and design engineering, most recently at Figma Config 2026."
   },
   "navigation": {
     "name": "Frederick J. Andersen",
@@ -129,13 +129,13 @@
         "name": "Figma Config 2026",
         "logo": "",
         "url": "https://config.figma.com/",
-        "upcoming": true
+        "upcoming": false
       }
     ],
     "stats": [
       {
         "value": "500+",
-        "label": "designers and engineers reached"
+        "label": "in the room at Figma Config, plus the official live stream"
       },
       {
         "value": "10+",
@@ -335,7 +335,7 @@
       "Frederick Andersen is the founder of EDL, a design studio in Copenhagen that builds AI-driven design systems for technical product teams.",
       "He sits at the intersection of design, engineering, and product strategy — a space where most speakers don't operate. His work is grounded in real production systems, not conference-circuit theory.",
       "Before founding EDL, Frederick worked across product design, front-end engineering, and design systems at scale. He's advised teams at startups and enterprises on how to structure design that actually ships.",
-      "Frederick speaks globally on AI design systems, UX strategy, and design engineering. He's the author of Design Engineering: The Leadership Playbook for Moving Your Team Upstream and is speaking at Figma Config 2026."
+      "Frederick speaks globally on AI design systems, UX strategy, and design engineering. He's the author of Design Engineering: The Leadership Playbook for Moving Your Team Upstream and spoke at Figma Config 2026."
     ],
     "philosophy": "Frederick's talks are built the same way he builds products: with a systems mindset, zero fluff, and a focus on what actually works in production. Every session is grounded in real work — not slides full of theory. He tailors content to the room and leaves teams with tools they can use the next day.",
     "studioDescription": "EDL is a design studio that builds AI-driven design systems for technical product teams. Based in Copenhagen, EDL works with startups and scale-ups to create systems that scale.",
