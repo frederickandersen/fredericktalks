@@ -11,6 +11,10 @@
         "url": "#talks-section"
       },
       {
+        "text": "Appearances",
+        "url": "#appearances-section"
+      },
+      {
         "text": "Book",
         "url": "/book"
       }
@@ -104,6 +108,81 @@
       }
     }
   ],
+  "appearances": {
+    "title": "Recent appearances",
+    "subtitle": "Keynotes and podcast conversations, in English and Danish.",
+    "items": [
+      {
+        "title": "From handoffs to upstream",
+        "host": "Figma Config 2026",
+        "format": "Keynote",
+        "language": "English",
+        "date": "2026-07",
+        "url": "https://youtu.be/h7i31pJenMg",
+        "platform": "YouTube",
+        "image": "/images/appearances/config-2026.jpg",
+        "alt": "Frederick Andersen on stage at Figma Config 2026",
+        "featured": true
+      },
+      {
+        "title": "Designing for people who didn't choose your software",
+        "host": "Focus State",
+        "role": "Host",
+        "format": "Podcast",
+        "language": "English",
+        "date": "2026-11-17",
+        "url": "https://open.spotify.com/episode/01YMlCtCfnuhnUqg0rD2me",
+        "platform": "Spotify",
+        "image": "/images/appearances/focus-state-didnt-choose-your-software.jpg",
+        "alt": "Focus State episode with Nauko Leong"
+      },
+      {
+        "title": "We asked a Figma advocate why AI keeps breaking design systems",
+        "host": "Focus State",
+        "role": "Host",
+        "format": "Podcast",
+        "language": "English",
+        "date": "2026-11-03",
+        "url": "https://open.spotify.com/episode/6ovJnXz67IZqUjbug9Jcr7",
+        "platform": "Spotify",
+        "image": "/images/appearances/focus-state-ai-design-systems.jpg",
+        "alt": "Focus State episode with Laura Fehre, designer advocate at Figma"
+      },
+      {
+        "title": "Should designers learn to code?",
+        "host": "The UX Growth Podcast",
+        "format": "Podcast",
+        "language": "English",
+        "date": "2026-10-27",
+        "url": "https://open.spotify.com/episode/2XIeZUHEhc4ZM8CCNhSvOC",
+        "platform": "Spotify",
+        "image": "/images/appearances/ux-growth.jpg",
+        "alt": "The UX Growth Podcast episode artwork with Frederick Andersen"
+      },
+      {
+        "title": "Din designer skal have adgang til kodebasen på mandag",
+        "host": "Produktland",
+        "format": "Podcast",
+        "language": "Danish",
+        "date": "2026-09-29",
+        "url": "https://open.spotify.com/episode/53zsEuByKCL1ZHgG9pYQe8",
+        "platform": "Spotify",
+        "image": "/images/appearances/produktland.jpg",
+        "alt": "Produktland episode artwork with Frederick Andersen"
+      },
+      {
+        "title": "State of Product Decision Making 2026",
+        "host": "EDL",
+        "format": "Talk",
+        "language": "English",
+        "date": "2026-11-26",
+        "url": "https://www.youtube.com/watch?v=V-ip6xuoq9k",
+        "platform": "YouTube",
+        "image": "/images/appearances/state-of-product-decision-making-2026.jpg",
+        "alt": "Frederick Andersen presenting State of Product Decision Making 2026 on stage at SMK in Copenhagen"
+      }
+    ]
+  },
   "footer": {
     "links": [
       {
@@ -144,7 +223,7 @@
     ]
   },
   "booking": {
-    "ctaText": "Booking Q3-Q4 2026",
+    "ctaText": "Booking Q1–Q2 2027",
     "ctaDescription": "Reach out about Frederick's availability for keynotes, podcasts, or other engagements.",
     "modal": {
       "eventTypes": [

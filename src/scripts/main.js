@@ -380,6 +380,9 @@ function populateHome() {
     valuePropsContent.innerHTML = vpHtml
   }
 
+  // Appearances (keynotes, podcasts)
+  populateAppearances()
+
   // Social proof
   populateSocialProof()
 
@@ -691,6 +694,202 @@ function renderTags(talk) {
 }
 
 // ── Shared Section Populators ───────────────────────────────────────
+
+function populateAppearances() {
+  const container = document.getElementById('appearances-content')
+  const section = document.getElementById('appearances-section')
+  if (!container) return
+
+  const ap = siteContent.appearances
+  const rawItems = ap?.items || []
+  if (rawItems.length === 0) { if (section) section.style.display = 'none'; return }
+
+  // Order: featured first, then newest first; entries without a date go last
+  const items = [...rawItems].sort((a, b) => {
+    if (Boolean(a.featured) !== Boolean(b.featured)) return a.featured ? -1 : 1
+    if (!a.date && !b.date) return 0
+    if (!a.date) return 1
+    if (!b.date) return -1
+    return b.date.localeCompare(a.date)
+  })
+
+  const escapeAttr = (str) => String(str || '').replace(/"/g, '&quot;')
+
+  let html = ''
+  if (ap.title) {
+    html += `<div class="mb-8 md:mb-12 space-y-3 md:space-y-4">
+      <h2 class="font-semibold text-[28px] md:text-[40px] leading-[1.1] text-black">${ap.title}</h2>
+      ${ap.subtitle ? `<p class="font-arial text-[18px] md:text-[20px] leading-[1.3] text-[#555] max-w-[600px]">${ap.subtitle}</p>` : ''}
+    </div>`
+  }
+
+  html += `<ul class="flex flex-col border-t border-gray-200">`
+  html += items.map(item => {
+    const hasLink = Boolean(item.url)
+    const platform = item.platform || ''
+    const verb = platform.toLowerCase() === 'youtube' ? 'Watch' : 'Listen'
+
+    // Thumbnail: every image is a 960x540 (16:9) crop. The <img> carries a CSS duotone
+    // (grayscale multiplied over the sage tile) as the no-JS fallback; a <canvas> drawn by
+    // applyThumbShader() sits on top with the dithered version.
+    const thumb = item.image
+      ? `<img src="${item.image}" alt="${escapeAttr(item.alt)}" loading="lazy" decoding="async" class="w-full h-full object-cover grayscale contrast-[1.08] brightness-[1.04] mix-blend-multiply"${item.imagePosition ? ` style="object-position: ${escapeAttr(item.imagePosition)}"` : ''}>
+         <canvas class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>`
+      : `<div class="w-full h-full" aria-hidden="true"></div>`
+
+    // One quiet line under the title: show · format · language (dates only drive the sort order)
+    const metaParts = [item.host, item.format, item.language].filter(Boolean)
+    const meta = metaParts.length
+      ? `<p class="flex flex-wrap items-center gap-y-1 font-arial text-[15px] md:text-[16px] leading-[1.4] text-[#666]">${metaParts.map(m => `<span class="whitespace-nowrap">${m}</span>`).join('<span aria-hidden="true" class="mx-[7px] text-gray-100">·</span>')}</p>`
+      : ''
+
+    const action = hasLink
+      ? `<span class="inline-flex items-center gap-[6px] whitespace-nowrap font-arial font-semibold text-[16px] md:text-[18px] leading-[1.3] text-black underline decoration-solid decoration-[1px] underline-offset-[3px] decoration-skip-ink-none group-hover:opacity-70 transition-opacity">${verb}${platform ? ` on ${platform}` : ''}${EXTERNAL_ARROW_SVG}</span>`
+      : `<span class="inline-flex items-center whitespace-nowrap font-arial text-[16px] md:text-[18px] leading-[1.3] text-[#777]">${item.comingSoonText || 'Recording coming soon'}</span>`
+
+    const inner = `
+      <div class="relative w-full md:w-[224px] aspect-video shrink-0 overflow-hidden rounded-md" style="background-color: ${THUMB_PAPER_HEX}"${item.image ? ' data-thumb-shader' : ''}>${thumb}</div>
+      <div class="flex-1 min-w-0 flex flex-col gap-2 md:gap-2.5">
+        <h3 class="font-semibold text-[20px] md:text-[26px] leading-[1.25] text-black">${item.title}</h3>
+        ${meta}
+        <div class="md:hidden pt-1">${action}</div>
+      </div>
+      <div class="hidden md:flex shrink-0 self-center pl-6">${action}</div>`
+
+    const rowClass = 'flex flex-col md:flex-row md:items-center gap-4 md:gap-8'
+    const row = hasLink
+      ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="group ${rowClass}" aria-label="${escapeAttr(`${item.title} — ${verb} on ${platform || 'external site'}`)}">${inner}</a>`
+      : `<div class="${rowClass}">${inner}</div>`
+
+    return `<li class="py-6 md:py-7 border-b border-gray-200 last:border-b-0">${row}</li>`
+  }).join('')
+  html += `</ul>`
+
+  container.innerHTML = html
+  applyThumbShader(container)
+}
+
+// ---------------------------------------------------------------------------
+// Thumbnail shader
+//
+// A small ordered-dither pass, done on a 2D canvas, that redraws each appearance
+// thumbnail as its luminance quantised onto a short tone ramp from ink to the sage
+// tile colour, with an 8x8 Bayer matrix deciding where each pixel rounds. The result
+// is a print-like texture that makes photos from different sources sit together.
+// Pixels are device pixels, so the pattern stays crisp on retina screens.
+// ---------------------------------------------------------------------------
+const THUMB_PAPER_HEX = '#cad5ca'
+const THUMB_PAPER = [0xca, 0xd5, 0xca]  // sage, same as the hero band
+const THUMB_INK = [0x14, 0x14, 0x14]
+const THUMB_LEVELS = 4                   // tone steps between ink and paper
+const THUMB_CONTRAST = 1.2
+const THUMB_CELL_CSS_PX = 1              // dither cell size in CSS pixels (scaled by DPR so it reads the same on retina)
+const BAYER_8 = [
+  [ 0, 32,  8, 40,  2, 34, 10, 42],
+  [48, 16, 56, 24, 50, 18, 58, 26],
+  [12, 44,  4, 36, 14, 46,  6, 38],
+  [60, 28, 52, 20, 62, 30, 54, 22],
+  [ 3, 35, 11, 43,  1, 33,  9, 41],
+  [51, 19, 59, 27, 49, 17, 57, 25],
+  [15, 47,  7, 39, 13, 45,  5, 37],
+  [63, 31, 55, 23, 61, 29, 53, 21],
+]
+
+function parseObjectPosition(value) {
+  const named = { left: 0, top: 0, center: 0.5, right: 1, bottom: 1 }
+  const parts = (value || '').trim().split(/\s+/)
+  const toFrac = (v) => v in named ? named[v] : (parseFloat(v) || 50) / 100
+  return [toFrac(parts[0] || 'center'), toFrac(parts[1] || 'center')]
+}
+
+function renderThumbShader(img, canvas) {
+  const box = canvas.parentElement.getBoundingClientRect()
+  if (!box.width || !img.naturalWidth) return false
+  const dpr = Math.min(window.devicePixelRatio || 1, 2)
+  const W = Math.round(box.width * dpr)
+  const H = Math.round(box.height * dpr)
+  canvas.width = W
+  canvas.height = H
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })
+
+  // Same cover crop as CSS object-fit: cover, honouring object-position
+  const iw = img.naturalWidth, ih = img.naturalHeight
+  const scale = Math.max(W / iw, H / ih)
+  const sw = W / scale, sh = H / scale
+  const [px, py] = parseObjectPosition(img.style.objectPosition)
+  ctx.drawImage(img, (iw - sw) * px, (ih - sh) * py, sw, sh, 0, 0, W, H)
+
+  const frame = ctx.getImageData(0, 0, W, H)
+  const p = frame.data
+  const steps = THUMB_LEVELS - 1
+  const cell = Math.max(1, Math.round(THUMB_CELL_CSS_PX * dpr))
+
+  // Work in solid cells so the pattern is visible at normal viewing distance:
+  // average the luminance of each cell, dither it, then fill the cell with one tone.
+  for (let cy = 0; cy < H; cy += cell) {
+    const row = BAYER_8[(cy / cell) & 7]
+    const ch = Math.min(cell, H - cy)
+    for (let cx = 0; cx < W; cx += cell) {
+      const cw = Math.min(cell, W - cx)
+      let sum = 0
+      for (let y = cy; y < cy + ch; y++) {
+        for (let x = cx; x < cx + cw; x++) {
+          const i = (y * W + x) * 4
+          sum += 0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2]
+        }
+      }
+      let lum = sum / (cw * ch) / 255
+      lum = Math.min(1, Math.max(0, (lum - 0.5) * THUMB_CONTRAST + 0.5))
+      const threshold = (row[(cx / cell) & 7] + 0.5) / 64
+      const q = Math.floor(lum * steps + threshold) / steps
+      const r = THUMB_INK[0] + (THUMB_PAPER[0] - THUMB_INK[0]) * q
+      const g = THUMB_INK[1] + (THUMB_PAPER[1] - THUMB_INK[1]) * q
+      const b = THUMB_INK[2] + (THUMB_PAPER[2] - THUMB_INK[2]) * q
+      for (let y = cy; y < cy + ch; y++) {
+        for (let x = cx; x < cx + cw; x++) {
+          const i = (y * W + x) * 4
+          p[i] = r; p[i + 1] = g; p[i + 2] = b; p[i + 3] = 255
+        }
+      }
+    }
+  }
+  ctx.putImageData(frame, 0, 0)
+  return true
+}
+
+let thumbShaderTargets = []
+let thumbShaderResizeBound = false
+
+function applyThumbShader(container) {
+  thumbShaderTargets = [...container.querySelectorAll('[data-thumb-shader]')]
+    .map(wrap => ({ img: wrap.querySelector('img'), canvas: wrap.querySelector('canvas') }))
+    .filter(t => t.img && t.canvas)
+
+  thumbShaderTargets.forEach(t => {
+    const run = () => {
+      try { renderThumbShader(t.img, t.canvas) }
+      catch { t.canvas.remove() } // keep the CSS duotone fallback on the <img>
+    }
+    if (t.img.complete && t.img.naturalWidth) run()
+    else t.img.addEventListener('load', run, { once: true })
+  })
+
+  // Thumbnails change size at the md breakpoint; redraw so the pattern stays 1:1 with device pixels
+  if (!thumbShaderResizeBound) {
+    thumbShaderResizeBound = true
+    let timer
+    window.addEventListener('resize', () => {
+      clearTimeout(timer)
+      timer = setTimeout(() => {
+        thumbShaderTargets.forEach(t => {
+          if (t.canvas.isConnected && t.img.complete && t.img.naturalWidth) {
+            try { renderThumbShader(t.img, t.canvas) } catch { t.canvas.remove() }
+          }
+        })
+      }, 150)
+    })
+  }
+}
 
 function populateSocialProof() {
   const container = document.getElementById('social-proof-content')

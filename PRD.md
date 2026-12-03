@@ -133,7 +133,7 @@ The site should follow this narrative flow as defined by Jeanne:
 **Changes needed:**
 
 1. **Update CTA copy** from "Send request" to something with urgency and specificity:
-   - Primary CTA: **"Booking Q3–Q4 2026 — Check Availability"**
+   - Primary CTA: **"Booking Q1–Q2 2027 — Check Availability"**
    - This signals he's in demand and has a timeline
    - Update this in content.json so it's easy to change seasonally
 
@@ -216,7 +216,7 @@ The `content.json` file needs to be extended. Here's the new top-level structure
     "showStats": true
   },
   "booking": {
-    "ctaText": "Booking Q3–Q4 2026 — Check Availability",
+    "ctaText": "Booking Q1–Q2 2027 — Check Availability",
     "secondaryCta": {
       "text": "Download Speaker Kit",
       "url": "/speaker-kit.pdf"
@@ -280,7 +280,7 @@ For each image below, add a placeholder `<img>` or `<div>` with the specified al
 - [ ] Social proof section exists with conference logos area (even if placeholder)
 - [ ] Testimonial component exists (hidden until populated via content.json flag)
 - [ ] Video embed/link section exists
-- [ ] Primary CTA reads "Booking Q3–Q4 2026 — Check Availability" (or similar urgency copy)
+- [ ] Primary CTA reads "Booking Q1–Q2 2027 — Check Availability" (or similar urgency copy)
 - [ ] Booking modal includes event type selector and optional message field
 - [ ] Secondary CTA for speaker kit exists
 - [ ] Sticky CTA appears on scroll
